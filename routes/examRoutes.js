@@ -1,0 +1,13 @@
+import { Router } from "express";
+import { getExams, getExam, createExam, updateExam, deleteExam, startExam } from "../controllers/examController.js";
+import { protect, instructorOnly, studentOnly } from "../middleware/auth.js";
+import { validateExamPayload } from "../validators/examRules.js";
+const router = Router();
+router.use(protect);
+router.get("/", getExams);
+router.post("/", instructorOnly, validateExamPayload(), createExam);
+router.post("/:id/start", studentOnly, startExam);
+router.get("/:id", instructorOnly, getExam);
+router.put("/:id", instructorOnly, validateExamPayload({ isUpdate: true }), updateExam);
+router.delete("/:id", instructorOnly, deleteExam);
+export default router;

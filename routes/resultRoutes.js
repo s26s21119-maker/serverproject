@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { submitExam, getMyResults, getAllResults, gradeWrittenAnswer } from "../controllers/resultController.js";
+import { protect, studentOnly, instructorOnly } from "../middleware/auth.js";
+import validateBody from "../middleware/validateBody.js";
+import { GRADE_RULES } from "../validators/authRules.js";
+const router = Router();
+router.use(protect);
+router.post("/submit/:examId", studentOnly, submitExam);
+router.get("/my", studentOnly, getMyResults);
+router.get("/", instructorOnly, getAllResults);
+router.patch("/:id/grade", instructorOnly, validateBody(GRADE_RULES), gradeWrittenAnswer);
+export default router;
